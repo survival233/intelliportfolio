@@ -1,0 +1,22 @@
+# Optional standalone Chroma server for vector RAG.
+# Usage:
+#   docker compose -f docker-compose.chroma.yml up -d
+# Then in repo .env:
+#   CHROMA_HOST=127.0.0.1
+#   CHROMA_PORT=8002
+#
+# Re-run:  python scripts/build_index.py TICKER
+# so chunks are upserted into Chroma (MCP search_filings prefers Chroma when populated).
+
+services:
+  chroma:
+    image: chromadb/chroma:latest
+    ports:
+      - '8002:8000'
+    volumes:
+      - chroma_data:/chroma/chroma
+    environment:
+      - ANONYMIZED_TELEMETRY=false
+
+volumes:
+  chroma_data:

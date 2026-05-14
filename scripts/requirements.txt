@@ -1,0 +1,24 @@
+openai>=1.40.0
+python-dotenv>=1.0.0
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+yfinance>=0.2.40
+pandas>=2.0.0
+numpy>=1.24.0
+tiktoken>=0.7.0
+mcp>=1.0.0
+# Embeddings: local HF model (BAAI/bge-small-en-v1.5) replaces OpenAI embeddings.
+# Pulls torch CPU (~500MB on Windows). HF_TOKEN not required for the default
+# public model but is read for any gated models you swap in.
+sentence-transformers>=3.0.0
+huggingface_hub>=0.25.0
+# Vector DB (semantic RAG). Optional server: set CHROMA_HOST + CHROMA_PORT.
+chromadb>=0.5.0
+# Research agent (LangChain tool-calling over MCP). Pin <0.4 — LangChain 1.x
+# moved agents to a different package layout.
+langchain>=0.3.30,<0.4
+langchain-core>=0.3.30,<0.4
+langchain-openai>=0.2.14,<0.3
+# HTTP API in front of the analyst agent (powers the dashboard chat).
+fastapi>=0.115.0
+uvicorn[standard]>=0.31.1

@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-surface-secondary text-ink-primary font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+  }
+
+  /* Native scrollbar polish */
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: #ebebeb;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #d1d1d1;
+    background-clip: padding-box;
+    border: 2px solid transparent;
+  }
+}
+
+@layer components {
+  /* ---------- Buttons ---------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md text-button transition-colors focus:outline-none focus-visible:shadow-focus-brand disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand text-ink-inverse h-10 px-4 hover:bg-success active:bg-brand-dark disabled:bg-line-light disabled:text-ink-tertiary;
+  }
+
+  .btn-secondary {
+    @apply btn bg-surface-secondary text-ink-primary h-10 px-4 border border-line-medium hover:bg-line-light hover:border-ink-tertiary active:bg-line-medium disabled:bg-surface-secondary disabled:text-ink-tertiary disabled:border-line-light;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-ink-secondary h-9 px-3 hover:bg-surface-secondary hover:text-ink-primary active:bg-line-light disabled:bg-transparent disabled:text-ink-tertiary;
+  }
+
+  .btn-icon {
+    @apply btn bg-transparent text-ink-secondary h-8 w-8 p-0 hover:bg-surface-secondary hover:text-ink-primary active:bg-line-light;
+  }
+
+  .btn-pill {
+    @apply inline-flex items-center justify-center rounded-pill bg-line-light text-ink-primary h-8 w-8 text-button transition-colors hover:bg-line-medium;
+  }
+
+  /* ---------- Cards ---------- */
+  .card {
+    @apply bg-surface border border-line-light rounded-md p-4 shadow-raised transition-shadow;
+  }
+
+  .card-hover {
+    @apply hover:border-line-medium hover:shadow-elevated;
+  }
+
+  /* ---------- Inputs ---------- */
+  .input {
+    @apply h-10 w-full rounded bg-surface border border-line-medium px-3 text-body text-ink-primary placeholder:text-ink-tertiary transition-shadow focus:outline-none focus:border-brand focus:shadow-focus-brand disabled:bg-surface-secondary disabled:border-line-light disabled:text-ink-tertiary;
+  }
+
+  .input-search {
+    @apply h-10 w-full rounded bg-surface-secondary border border-line-light pl-9 pr-3 text-body text-ink-primary placeholder:text-ink-secondary transition-colors focus:outline-none focus:border-brand focus:bg-surface focus:shadow-focus-brand;
+  }
+
+  /* ---------- Nav ---------- */
+  .nav-item {
+    @apply flex items-center gap-3 rounded px-3 py-2 text-body text-ink-secondary hover:bg-surface-secondary hover:text-ink-primary transition-colors cursor-pointer;
+  }
+
+  .nav-item-active {
+    @apply bg-brand-light text-brand-dark font-medium;
+  }
+
+  /* ---------- Badges ---------- */
+  .badge-success {
+    @apply inline-flex items-center rounded-sm bg-brand-light text-brand-dark text-label px-2 py-[2px];
+  }
+
+  .badge-neutral {
+    @apply inline-flex items-center rounded-sm bg-surface-secondary text-ink-secondary text-label px-2 py-[2px];
+  }
+}

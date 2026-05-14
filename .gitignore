@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Env & secrets (never commit real keys)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# AI memory / logs / Cursor chat exports (keep local only)
+AI_MEMORY.md
+AI_MEMORY.MD
+**/AI_MEMORY.*
+agent-transcripts/
+**/.cursor/
+.cursor/
+
+# Local vector DB (optional; regenerate with build_index)
+chroma_db/
+
+# Runtime data (pipeline)
+data/
+briefs/
+eval_results.json
+
+# Build & tooling
+web/dist/
+.vite/
+*.tsbuildinfo
+.DS_Store
